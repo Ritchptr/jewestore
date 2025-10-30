@@ -1,0 +1,144 @@
+/* --- Pengaturan Global (Untuk Seluruh Halaman) --- */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Montserrat:wght@300;400;600&display=swap');
+
+body {
+    font-family: 'Montserrat', sans-serif; 
+    background-color: #F0F2F5; /* Background abu-abu terang yang halus */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; /* Memastikan konten mengisi tinggi layar */
+    margin: 0;
+    color: #333; /* Warna teks default */
+    line-height: 1.6;
+}
+
+/* --- Kontainer Utama Form --- */
+.login-container {
+    background-color: #FFFFFF; /* Latar belakang putih bersih */
+    padding: 2.5rem 3rem; /* Padding yang lebih lega */
+    border-radius: 12px; /* Sudut lebih melengkung */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Bayangan yang lebih lembut dan menyebar */
+    width: 100%;
+    max-width: 450px; /* Lebar maksimum yang sedikit lebih lebar */
+    text-align: center;
+    animation: fadeIn 0.8s ease-out; /* Efek muncul saat halaman dimuat */
+}
+
+/* --- Efek Animasi Fade In --- */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Brand Name Logo (Untuk JeweStore) --- */
+.brand-name {
+    font-family: 'Cormorant Garamond', serif; /* Font mewah */
+    font-size: 3.5rem; /* Besar dan menonjol */
+    color: #DAA520; /* Warna Emas */
+    margin: 0 0 1rem 0; /* Atur jarak bawah */
+    font-weight: 600;
+}
+
+.login-container p {
+    font-size: 1.05rem; /* Ukuran teks lebih besar sedikit */
+    color: #7A7A7A; /* Warna abu-abu yang lebih lembut */
+    margin-bottom: 2.5rem;
+}
+
+/* --- Grup Input (Label + Input Field) --- */
+.input-group {
+    margin-bottom: 1.8rem; /* Jarak antar input group */
+    text-align: left;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #555;
+    font-weight: 600; /* Label yang sedikit lebih tebal */
+    font-size: 0.95rem;
+}
+
+.input-group input {
+    width: calc(100% - 22px); /* Penyesuaian lebar untuk padding */
+    padding: 1.0rem 1.1rem; /* Padding yang lebih nyaman di dalam input */
+    border: 1px solid #E0E0E0; /* Border abu-abu tipis */
+    border-radius: 8px; /* Sudut input melengkung */
+    box-sizing: border-box;
+    font-size: 1rem;
+    color: #333;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease; /* Transisi halus saat fokus */
+}
+
+.input-group input:focus {
+    border-color: #DAA520; /* Border Emas saat input fokus */
+    outline: none; /* Menghilangkan outline default browser */
+    box-shadow: 0 0 0 3px rgba(218, 165, 32, 0.25); /* Efek cahaya lembut saat fokus */
+}
+
+/* --- Tombol Utama (Login / Daftar) --- */
+.btn {
+    width: 100%;
+    padding: 1.0rem;
+    border: none;
+    border-radius: 8px;
+    background-color: #DAA520; /* Warna Emas */
+    color: white;
+    font-size: 1.1rem; /* Ukuran font tombol lebih besar */
+    font-weight: 700; /* Lebih tebal */
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease; /* Transisi untuk hover dan klik */
+    letter-spacing: 0.5px; /* Jarak antar huruf */
+    text-transform: uppercase; /* Huruf besar semua */
+}
+
+.btn:hover {
+    background-color: #B8860B; /* Warna Emas lebih gelap saat hover */
+    transform: translateY(-2px); /* Sedikit terangkat saat di-hover */
+}
+
+.btn:active {
+    transform: translateY(0); /* Kembali ke posisi semula saat diklik */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.2); /* Efek tombol tertekan */
+}
+
+/* --- Link ke Halaman Lain (Register / Login) --- */
+.register-link {
+    margin-top: 2rem;
+    font-size: 0.95rem;
+    color: #7A7A7A;
+}
+
+.register-link a {
+    color: #DAA520; /* Warna link Emas */
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+.register-link a:hover {
+    color: #B8860B; /* Warna Emas lebih gelap saat hover */
+    text-decoration: underline;
+}
+
+/* --- Media Queries untuk Responsif (Jika di layar kecil) --- */
+@media (max-width: 600px) {
+    .login-container {
+        padding: 1.8rem 2rem;
+        margin: 1rem; /* Sedikit jarak dari pinggir layar di mobile */
+    }
+
+    .brand-name {
+        font-size: 2.5rem;
+    }
+
+    .login-container p {
+        font-size: 0.95rem;
+    }
+
+    .input-group input, .btn {
+        padding: 0.8rem 1rem;
+        font-size: 1rem;
+    }
+}
