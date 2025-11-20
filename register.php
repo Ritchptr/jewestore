@@ -23,13 +23,37 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     $password_hashed = password_hash($password, PASSWORD_DEFAULT);
-    $query = "INSERT INTO users (name, email, password) VALUES ('$name', '$email', '$password')";
-    if ($conn->query($query)) {
-    header("Location: login.php?success=1");
-    exit();
-    } else {
-    echo "Gagal registrasi: " . $conn->error;
+
+    $conn = get_db();
+
+    //Check Email
+    $check = $conn->prepare("SELECT email FROM users WHERE email = ?");
+    $check->bind_param("s", $email);
+    $check->execute();
+    $check->store_result();
+
+    if($check->num_rows() > 0){
+        echo "<script>alert('Email sudah digunakan!'); window.history.back();</script>";
+        
     }
+
+    //Insert to Database
+    $stmt = $conn->prepare("INSERT INTO users (name, email, password) VALUES (?, ?, ?)");
+    $stmt->bind_param("sss", $name, $email, $password_hashed);
+    
+    if($stmt->execute()){
+        echo "<script>alert('Registrasi berhasil!'); window.location='dasboard.php';</script>";
+    }else{
+        echo "<script>alert('Registrasi gagal!'); window.history.back;</script>";
+    }
+
+    // $query = "INSERT INTO users (name, email, password) VALUES ('$name', '$email', '$password')";
+    // if ($conn->query($query)) {
+    // header("Location: login.php?success=1");
+    // exit();
+    // } else {
+    // echo "Gagal registrasi: " . $conn->error;
+    // }
 }
 ?>
 
