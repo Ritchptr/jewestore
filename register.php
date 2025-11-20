@@ -47,6 +47,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         echo "<script>alert('Registrasi gagal!'); window.history.back;</script>";
     }
 
+    $conn->close();
+    $stmt->close();
     // $query = "INSERT INTO users (name, email, password) VALUES ('$name', '$email', '$password')";
     // if ($conn->query($query)) {
     // header("Location: login.php?success=1");

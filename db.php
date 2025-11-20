@@ -1,8 +1,4 @@
 <?php
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db   = "JewStore";
 
 define('DB_HOST', 'localhost');
 define('DB_USER', 'root');

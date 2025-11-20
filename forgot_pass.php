@@ -1,7 +1,7 @@
 <?php
 include 'db.php';
 
-if ($_SERVER["REQUEST_METHOD"] == "POST") {
+if ($_SERVER["REQUEST_METHOD"] === "POST") {
   $email = $_POST['email'];
   $new_password = password_hash($_POST['new_password'], PASSWORD_DEFAULT);
 
